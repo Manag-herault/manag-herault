@@ -1,5 +1,5 @@
 ﻿cle;valeur;usage
-neeva_ouvrir;https://neeva.herault.fr/main.php;Adresse de Neeva : bouton « Ouvrir Neeva » du bandeau, lien « Neeva » de l'encadré « S'inscrire » et bouton du calendrier (hors réseau du Département, Neeva demande identifiant et mot de passe)
+intra34_accueil;https://intra34.herault.fr/intranet/j_6/accueil;Page d'accueil d'Intra34 : bouton « Aller sur Intra34 » du bandeau, de l'encadré « S'inscrire » et du calendrier, pour les formations Neeva (Neeva ne s'ouvre que depuis Intra34, par son application)
 neeva_cloture_jours;0;Délai de clôture des inscriptions Neeva et directes, en jours avant la session (0 : inscription ouverte jusqu'à la veille)
 millesime;2027/28;Millésime affiché sur la page (titre, bandeau, nouveautés, calendrier, agenda). Écrire 2028/29 pour changer d'année ; le mot du DGS est à remplacer à part
 elearning_managers;https://herault.360learning.com/group/62ebd12b293497ae761a2960/content/all;Groupe 360learning des formations e-learning pour les managers : bouton « Formations e-learning managers » du bandeau

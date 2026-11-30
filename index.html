@@ -464,10 +464,10 @@ a{color:var(--prune)}
   </div>
   <section aria-label="Résultats">
     <div class="neeva">
-      <p><strong>Pour vous inscrire à une formation :</strong> l'encadré « S'inscrire » de chaque fiche indique la marche à suivre. Certaines formations internes s'inscrivent directement sur Intra34, par le bouton « S'inscrire ». Les autres demandes passent par Neeva (bouton « Ouvrir Neeva ») : recherchez la formation avec le code Neeva indiqué sur sa fiche ; votre hiérarchie valide ensuite la demande et les dates. Lorsque le code n'est pas encore disponible, la fiche l'indique. Les formations e-learning pour les managers se suivent sur la plateforme 360learning, à votre rythme.</p>
+      <p><strong>Pour vous inscrire à une formation :</strong> l'encadré « S'inscrire » de chaque fiche indique la marche à suivre. Certaines formations internes s'inscrivent directement sur Intra34, par le bouton « S'inscrire ». Les autres passent par l'application Neeva, qui s'ouvre depuis Intra34 (<strong>Intra34 <span aria-hidden="true">›</span><span class="sr">, puis</span> application Neeva</strong>, bouton « Aller sur Intra34 ») : recherchez-y la formation avec le code Neeva indiqué sur sa fiche ; votre hiérarchie valide ensuite la demande et les dates. Lorsque le code n'est pas encore disponible, la fiche l'indique. Les formations e-learning pour les managers se suivent sur la plateforme 360learning, à votre rythme.</p>
       <div class="acts">
         <!-- Adresses lues dans parametres.csv : un bouton sans adresse valide reste masqué. -->
-        <a class="go go-direct" data-param="neeva_ouvrir" target="_blank" rel="noopener" hidden>Ouvrir Neeva</a>
+        <a class="go go-direct" data-param="intra34_accueil" target="_blank" rel="noopener" hidden>Aller sur Intra34</a>
         <a class="go go-soft" data-param="elearning_managers" target="_blank" rel="noopener" hidden>Formations e-learning managers</a>
         <a class="lien-aide" data-param="elearning_aide" target="_blank" rel="noopener" hidden>Première connexion à 360learning ?</a>
       </div>
@@ -866,12 +866,13 @@ function encadre(o){
   const neeva = o.k === "neeva";
   const ligne = (t, v) => '<li><span class="ins-k">'+t+'</span> '+v+'</li>';
   return '<div class="inscr" role="group" aria-label="S\'inscrire à « '+esc(o.t)+' »"><p class="inscr-t">S\'inscrire</p><ul>'
-    + ligne("Où :", neeva ? lienParam("neeva_ouvrir", "Neeva") : "Intra34")
+    + ligne("Où :", neeva ? 'Intra34 <span aria-hidden="true">›</span><span class="sr">, puis</span> application Neeva' : "Intra34")
     + (neeva ? ligne("Code Neeva :", o.c ? '<strong class="code">'+surligne(o.c)+'</strong>' : "communiqué prochainement") : "")
     + ligne("Dates :", esc(datesAVenir(o)))
     + (o.du ? ligne("Durée :", esc(o.du)) : "")
     + "</ul>"
-    + (neeva && o.c ? '<p class="inscr-n">Recherchez ce code dans Neeva pour vous inscrire.</p>' : "")
+    + (neeva && o.c ? '<p class="inscr-n">Recherchez ce code dans l\'application Neeva pour vous inscrire.</p>' : "")
+    + (neeva && /^https:\/\/\S+$/.test(PARAM.intra34_accueil || "") ? '<p class="inscr-n">'+lienParam("intra34_accueil", "Aller sur Intra34")+'</p>' : "")
     + "</div>";
 }
 const svg = (i,t) => '<svg width="'+(t||13)+'" height="'+(t||13)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i+'</svg>';
@@ -1151,7 +1152,7 @@ function majCalendrier(){
          + '<div class="sess-a">'
          + (o.k === "neeva"
               ? '<span class="go go-info">'+(o.c ? "Code Neeva : "+esc(o.c) : "Inscription Neeva")+"</span>"
-                + (PARAM.neeva_ouvrir && /^https:\/\/\S+$/.test(PARAM.neeva_ouvrir) ? '<a class="go go-direct" href="'+esc(PARAM.neeva_ouvrir)+'" target="_blank" rel="noopener">Ouvrir Neeva <span aria-hidden="true">↗</span></a>' : "")
+                + (/^https:\/\/\S+$/.test(PARAM.intra34_accueil || "") ? '<a class="go go-direct" href="'+esc(PARAM.intra34_accueil)+'" target="_blank" rel="noopener">Aller sur Intra34 <span aria-hidden="true">↗</span></a>' : "")
               : o.u ? '<a class="go '+A.cls+'" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(o.k === "inscription" ? "S'inscrire" : A.cta)+' <span aria-hidden="true">↗</span></a>'
                 : '<span class="go go-none">'+esc(ACC.none.cta)+"</span>")
          + (futur ? '<a class="go go-soft" href="'+ics(o,e.j)+'" download="'+esc(o.id)+'.ics">Ajouter à mon agenda</a>' : '')
@@ -1243,7 +1244,7 @@ function initFromUrl(){
   $("tri").value = S.tri;
   if(VUES[p.get("v")] && p.get("v") !== "cat") montreVue(p.get("v"), false);
 }
-/* Liens du bandeau NEEVA : lus dans parametres.csv (colonnes cle;valeur), pour les
+/* Liens du bandeau d'inscription : lus dans parametres.csv (colonnes cle;valeur), pour les
    changer sans toucher à la page. Seules les adresses https sont retenues ; un bouton
    sans adresse reste masqué, de même si le fichier est absent. */
 function parametres(txt){
