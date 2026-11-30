@@ -111,7 +111,7 @@ def main():
         neeva = k == "inscription Neeva"
         if neeva and u:
             A.append(f"{L} : formation Neeva avec un lien ({u}). Neeva ne s'ouvre pas par une adresse : vider la cellule « Lien » dans le classeur. La fiche n'affiche pas ce lien.")
-        if k and not u and not neeva: A.append(f"{L} : type_lien « {k} » sans lien (affiché « Lien à renseigner »).")
+        if k and not u and not neeva: A.append(f"{L} : type_lien « {k} » sans lien (affiché « Lien à venir »).")
         if d.get("code_neeva") and not neeva:
             A.append(f"{L} : code Neeva « {d['code_neeva']} » sur une action qui n'est pas en « Inscription Neeva » : il n'est pas affiché.")
         io_ = d.get("inscription_ouverte", "")

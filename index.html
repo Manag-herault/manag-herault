@@ -303,6 +303,7 @@ a{color:var(--prune)}
 .lien-aide{font-size:13.5px;font-weight:700;color:var(--prune);text-decoration:underline;text-underline-offset:2px}
 .aide-el{margin:0;font-size:13.5px}
 .aide-el a{color:var(--prune);font-weight:700;text-underline-offset:2px}
+.insec{white-space:nowrap}
 /* formation statutaire obligatoire : pas de couleur (réservée aux modalités), double filet noir */
 .fso{background:var(--blanc);color:var(--noir);border:3px double var(--noir);padding:3px 8px}
 
@@ -572,7 +573,7 @@ a{color:var(--prune)}
         <div class="stat"><b class="js-total">–</b><span>ressources</span></div>
         <div class="stat"><b id="s-new">–</b><span>nouveautés</span></div>
         <div class="stat"><b id="s-link">–</b><span>avec un lien</span></div>
-        <div class="stat warn"><b id="s-nolink">–</b><span>à renseigner</span></div>
+        <div class="stat warn"><b id="s-nolink">–</b><span>liens à venir</span></div>
       </div>
     </div>
     <div>
@@ -635,7 +636,7 @@ const ACC = {
   plateforme:{l:"Plateforme e-learning",cta:"Ouvrir la plateforme",cls:"go-soft"},
   externe:{l:"Plateforme externe",cta:"Consulter",cls:"go-soft"},
   generique:{l:"Renvoi Outil'thèque",cta:"Boîte à outils",cls:"go-soft"},
-  none:{l:"Lien à renseigner",cta:"Lien à renseigner",cls:"go-none"}
+  none:{l:"Lien à venir",cta:"Lien à venir",cls:"go-none"}
 };
 const accDe = (brut, lien) => { const v = norm(brut||"").trim();
   if(v === "inscription neeva" || v === "neeva") return "neeva";
@@ -929,7 +930,7 @@ function carte(o){
   const a = ACC[o.k], ins = INSCR[o.k];
   const cta = o.u
     ? '<a class="go '+a.cls+'" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+(o.k === "inscription" ? "S'inscrire" : a.cta)+' <span aria-hidden="true">↗</span><span class="sr"> — '+esc(o.t)+', nouvelle fenêtre</span></a>'
-    : (o.k === "neeva" ? "" : '<span class="go go-none">Lien à renseigner</span>');
+    : (o.k === "neeva" ? "" : '<span class="go go-none">Lien à venir</span>');
   return '<article class="card" id="r-'+esc(o.id)+'">'
   + '<div class="badges">'+badge(o.m)
   + (o.n ? '<span class="badge nouv">*nouveau</span>' : '')
@@ -943,7 +944,7 @@ function carte(o){
          : '<p class="meta'+(o._d.length ? " date" : "")+'">'+esc(mentionDate(o))+(o.du && o._d.length ? " · "+esc(o.du) : "")+'</p>'
            + (o.du && !o._d.length ? '<p class="meta duree">Durée : '+esc(o.du)+'</p>' : ''))
   + (o.m === "Formation e-learning" && PARAM.elearning_aide && /^https:\/\/\S+$/.test(PARAM.elearning_aide)
-       ? '<p class="aide-el"><a href="'+esc(PARAM.elearning_aide)+'" target="_blank" rel="noopener">S\'approprier la plateforme 360learning <span aria-hidden="true">↗</span></a></p>' : '')
+       ? '<p class="aide-el"><a href="'+esc(PARAM.elearning_aide)+'" target="_blank" rel="noopener">Tout savoir sur les formations <span class="insec">e-learning</span> <span aria-hidden="true">↗</span></a></p>' : '')
   + '<div class="foot"><span class="foot-g"><span class="axe" title="'+esc(o.ax.map(x=>AXE[x].l).join(" · "))+'">'+axeCourt(o.ax)+'</span>'
   + '<button class="copie" type="button" data-copie="'+esc(o.id)+'" aria-label="Copier le lien vers la fiche « '+esc(o.t)+' »" title="Copier le lien vers cette fiche">'
   + svg('<path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.5-2.5a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.5 2.5a4 4 0 0 0 5.7 5.7l1-1"/>',14)+'</button></span>'
