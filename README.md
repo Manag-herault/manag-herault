@@ -8,7 +8,7 @@ Le catalogue en ligne de l'offre d'accompagnement des managers du Département d
 |---|---|---|
 | `index.html` | La page : recherche, filtres, classement, calendrier, filtrage d'accès. Ne contient aucune donnée. | personne, sauf évolution décidée |
 | `offre.csv` | Le catalogue : une ligne par fiche. **Extrait du classeur de pilotage de la MTAM, jamais modifié à la main.** | produit par extraction |
-| `parametres.csv` | Adresse de l'accueil d'Intra34 (`intra34_accueil` : bouton « Aller sur Intra34 » du bandeau, de l'encadré « S'inscrire » et du calendrier ; Neeva ne s'ouvre que depuis Intra34), du groupe 360learning des managers (`elearning_managers`) et de la page Intra34 de prise en main de 360learning (`elearning_aide`). Se modifie directement sur GitHub (icône crayon), sans toucher à la page. Une adresse vide masque le bouton. | quand une adresse change |
+| `parametres.csv` | Adresse de Neeva (`neeva_ouvrir` : bouton « Ouvrir Neeva » du bandeau, lien de l'encadré « S'inscrire » et du calendrier ; hors réseau du Département, VPN nécessaire), du groupe 360learning des managers (`elearning_managers`) et de la page Intra34 de prise en main de 360learning (`elearning_aide`). Se modifie directement sur GitHub (icône crayon), sans toucher à la page. Une adresse vide masque le bouton. | quand une adresse change |
 | `robots.txt` | Interdiction d'indexation, à la racine du site | non |
 | `fonts/` | Police Montserrat hébergée avec le site (licence libre SIL OFL, `fonts/OFL.txt`) : la page ne fait appel à aucun service tiers | non |
 | `outils/` | Extraction du CSV, contrôle avant mise en ligne, démonstration hors ligne, convertisseur sans installation | à chaque changement de schéma |
